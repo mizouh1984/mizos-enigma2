@@ -6,7 +6,7 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 PV = "${DISTRO_VERSION}"
 PR = "r0"
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 do_install() {
     install -d ${D}${sysconfdir}
@@ -25,3 +25,8 @@ EOF
 }
 
 FILES:${PN} = "${sysconfdir}/image-version"
+
+do_install:append() {
+    rm -f ${D}/etc/image-version
+}
+ALLOW_EMPTY:${PN} = "1"

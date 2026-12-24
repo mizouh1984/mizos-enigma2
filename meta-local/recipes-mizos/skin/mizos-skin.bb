@@ -7,7 +7,7 @@ inherit allarch
 SRC_URI = "git://github.com/mizouh1984/mizos-enigma2.git;protocol=https;branch=main;subpath=skin"
 SRCREV = "${AUTOREV}"
 
-S = "${WORKDIR}/skin"
+S = "${UNPACKDIR}/skin"
 
 do_install() {
     if [ -d "${S}/usr" ]; then
@@ -17,3 +17,12 @@ do_install() {
 }
 
 FILES:${PN} = "/usr"
+
+do_install:append() {
+    chown -R root:root ${D}/usr/share
+}
+
+do_install:append() {
+    mkdir -p ${D}/usr/share/mizos-boot
+    mv ${D}/usr/share/*.mvi ${D}/usr/share/mizos-boot/ 2>/dev/null || true
+}
