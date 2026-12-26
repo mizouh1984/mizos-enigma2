@@ -34,3 +34,46 @@ mizos_set_bootlogo() {
     fi
 }
 ROOTFS_POSTPROCESS_COMMAND += "mizos_set_bootlogo;"
+IMAGE_INSTALL:append = " glibc"
+IMAGE_INSTALL:append = " libstdc++"
+IMAGE_INSTALL:append = " ncurses-libtinfo libxcrypt"
+
+
+PACKAGE_EXCLUDE += "enigma2-plugin-extensions-enhancedmoviecenter"
+BAD_RECOMMENDATIONS += "enigma2-plugin-extensions-enhancedmoviecenter"
+
+ROOTFS_POSTPROCESS_COMMAND += "mizos_final_clean; "
+
+mizos_final_clean() {
+    MIZOS_SRC="/home/mizou1984/build-enviroment/meta-local/recipes-mizos/skin/files/MizOS"
+    MIZOS_DST="${IMAGE_ROOTFS}/usr/share/enigma2/MizOS"
+
+    mkdir -p "$MIZOS_DST"
+    cp -f "$MIZOS_SRC/skin.xml" "$MIZOS_DST/skin.xml"
+    cp -f "$MIZOS_SRC/skin_display.xml" "$MIZOS_DST/skin_display.xml"
+    cp -f "$MIZOS_SRC/logo.png" "$MIZOS_DST/logo.png"
+
+    mkdir -p "${IMAGE_ROOTFS}/usr/share/enigma2/display"
+    cp -f "$MIZOS_SRC/skin_display.xml" "${IMAGE_ROOTFS}/usr/share/enigma2/display/skin_display.xml"
+
+    mkdir -p "${IMAGE_ROOTFS}/etc/enigma2"
+    touch "${IMAGE_ROOTFS}/etc/enigma2/settings"
+    sed -i '/^config\.skin\.primary_skin=/d' "${IMAGE_ROOTFS}/etc/enigma2/settings"
+    echo "config.skin.primary_skin=MizOS/skin.xml" >> "${IMAGE_ROOTFS}/etc/enigma2/settings"
+
+    if [ -d "${IMAGE_ROOTFS}/usr/share/enigma2/po" ]; then
+        for d in "${IMAGE_ROOTFS}/usr/share/enigma2/po"/*; do
+            base="$(basename "$d")"
+            case "$base" in
+                ar|fr|en|en_GB|en_US) ;;
+                *) rm -rf "$d" ;;
+            esac
+        done
+    fi
+
+    [ -f "${IMAGE_ROOTFS}/usr/lib/enigma.info" ] && sed -i "s/displaydistro='[Oo]penATV'/displaydistro='MizOS'/g" "${IMAGE_ROOTFS}/usr/lib/enigma.info"
+    python3 /home/mizou1984/build-enviroment/meta-local/recipes-mizos/skin/files/patch_mo.py "${IMAGE_ROOTFS}/usr/share/enigma2/po/fr/LC_MESSAGES/enigma2.mo"
+    rm -f "${IMAGE_ROOTFS}/usr/share/backdrop.mvi" "${IMAGE_ROOTFS}/usr/share/mizos-boot/backdrop.mvi"
+    rm -rf "${IMAGE_ROOTFS}/usr/share/enigma2/MetrixHD"
+    rm -rf "${IMAGE_ROOTFS}/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter"
+}

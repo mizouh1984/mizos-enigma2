@@ -1,0 +1,26 @@
+<skin>
+    <output id="1">
+        <resolution xres="480" yres="320" bpp="16" />
+    </output>
+    <colors>
+        <color name="lcd_bg" value="#00000000" />
+        <color name="lcd_gold" value="#00d4af6a" />
+        <color name="lcd_white" value="#00f4f5f7" />
+    </colors>
+    <screen name="InfoBarSummary" position="0,0" size="480,320" backgroundColor="lcd_bg">
+        <eLabel text="MizOS" position="0,15" size="480,125" font="Bold;100" halign="center" valign="center" foregroundColor="lcd_gold" transparent="1" />
+        <widget source="session.CurrentService" render="Label" position="10,140" size="460,65" font="Bold;36" halign="center" valign="center" foregroundColor="lcd_white" transparent="1" noWrap="1">
+            <convert type="ServiceName">Name</convert>
+        </widget>
+        <widget source="global.CurrentTime" render="Label" position="0,205" size="480,105" font="Bold;88" halign="center" valign="center" foregroundColor="lcd_gold" transparent="1">
+            <convert type="ClockToText">Default</convert>
+        </widget>
+    </screen>
+    <screen name="MenuSummary" position="0,0" size="480,320" backgroundColor="lcd_bg">
+        <eLabel text="MizOS" position="0,20" size="480,130" font="Bold;110" halign="center" valign="center" foregroundColor="lcd_gold" transparent="1" />
+        <widget source="parent.title" render="Label" position="10,165" size="460,65" font="Bold;38" halign="center" valign="center" foregroundColor="lcd_white" transparent="1" noWrap="1" />
+        <widget source="global.CurrentTime" render="Label" position="0,225" size="480,85" font="Bold;70" halign="center" valign="center" foregroundColor="lcd_gold" transparent="1">
+            <convert type="ClockToText">Default</convert>
+        </widget>
+    </screen>
+</skin>

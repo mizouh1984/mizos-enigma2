@@ -19,7 +19,7 @@ if [ ! -d "$OE_DIR" ]; then
     git submodule update --init --recursive
 fi
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_ROOT="$HOME/mizos-enigma2"
 rm -rf "$OE_DIR/meta-local"
 cp -a "$REPO_ROOT/meta-local" "$OE_DIR/meta-local"
 
