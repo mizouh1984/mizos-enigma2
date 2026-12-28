@@ -1,169 +1,332 @@
 <skin>
-    <output id="0">
-        <resolution xres="1280" yres="720" bpp="32" />
-    </output>
+  <output id="0">
+    <resolution xres="1920" yres="1080" bpp="32" />
+  </output>
 
-    <colors>
-        <color name="transparent" value="#ffffffff" />
-        <color name="bg_solid" value="#000b0c10" />
-        <color name="bg_obsidian" value="#000b0c10" />
-        <color name="bg_card" value="#000f1118" />
-        <color name="bg_bar" value="#000b0c10" />
-        <color name="gold" value="#00d4af6a" />
-        <color name="gold_soft" value="#00c9a66b" />
-        <color name="gold_line" value="#00d4af6a" />
-        <color name="white" value="#00f4f5f7" />
-        <color name="dim" value="#009aa0ad" />
-        <color name="dark_text" value="#000b0c10" />
-        <color name="red" value="#00e05252" />
-        <color name="green" value="#004eb87d" />
-        <color name="yellow" value="#00d4af6a" />
-        <color name="blue" value="#004a8cd4" />
-        <color name="background" value="#000b0c10" />
-        <color name="foreground" value="#00f4f5f7" />
-    </colors>
+  <colors>
+    <color name="transparent" value="#ffffffff" />
+    <color name="bg_solid" value="#000b0c10" />
+    <color name="bg_obsidian" value="#000b0c10" />
+    <color name="bg_card" value="#000f1118" />
+    <color name="bg_bar" value="#000b0c10" />
+    <color name="gold" value="#00d4af6a" />
+    <color name="gold_soft" value="#00c4a05c" />
+    <color name="gold_line" value="#00d4af6a" />
+    <color name="white" value="#00f4f5f7" />
+    <color name="muted" value="#00a0a6b2" />
+    <color name="dark_text" value="#000b0c10" />
+    <color name="red" value="#00d9534f" />
+    <color name="green" value="#005cb85c" />
+    <color name="yellow" value="#00f0ad4e" />
+    <color name="blue" value="#004a90e2" />
+  </colors>
 
-    <fonts>
-        <font filename="LiberationSans-Regular.ttf" name="Regular" scale="100" />
-        <font filename="LiberationSans-Bold.ttf" name="Bold" scale="100" />
-        <font filename="nmsbd.ttf" name="Fixed" scale="100" />
-        <alias name="Body" font="Regular" size="22" height="28" />
-        <alias name="ChoiceList" font="Regular" size="24" height="36" />
-        <alias name="TextNormal" font="Regular" size="22" height="28" />
-        <alias name="FileList" font="Regular" size="22" height="30" />
-        <alias name="Subtitlefont" font="Regular" size="28" />
-    </fonts>
+  <fonts>
+    <font filename="LiberationSans-Regular.ttf" name="Regular" scale="100" />
+    <font filename="LiberationSans-Bold.ttf" name="Bold" scale="100" />
+    <font filename="ae_AlMateen.ttf" name="Arabic" scale="100" />
+  </fonts>
 
-    <windowstyle type="skinned" id="0">
-        <title offset="40,14" font="Bold;24" />
-        <color name="Background" color="bg_obsidian" />
-        <color name="LabelForeground" color="white" />
-        <color name="ListboxBackground" color="bg_card" />
-        <color name="ListboxForeground" color="white" />
-        <color name="ListboxSelectedBackground" color="gold" />
-        <color name="ListboxSelectedForeground" color="dark_text" />
-        <color name="ListboxMarkedBackground" color="gold_soft" />
-        <color name="ListboxMarkedForeground" color="dark_text" />
-        <color name="ListboxMarkedAndSelectedBackground" color="gold" />
-        <color name="ListboxMarkedAndSelectedForeground" color="dark_text" />
-        <color name="WindowTitleForeground" color="gold" />
-        <color name="WindowTitleBackground" color="bg_obsidian" />
-    </windowstyle>
+  <windowstyle type="skinned" id="0">
+    <title offset="40,18" font="Bold;32" />
+    <color name="Background" color="bg_obsidian" />
+    <color name="LabelForeground" color="white" />
+    <color name="ListboxBackground" color="bg_card" />
+    <color name="ListboxForeground" color="white" />
+    <color name="ListboxSelectedBackground" color="gold" />
+    <color name="ListboxSelectedForeground" color="dark_text" />
+    <color name="ListboxMarkedBackground" color="gold_soft" />
+    <color name="ListboxMarkedForeground" color="dark_text" />
+    <color name="WindowTitleBackground" color="bg_obsidian" />
+    <color name="WindowTitleForeground" color="gold" />
+  </windowstyle>
 
-    <!-- MizOS InfoBar -->
-    <screen name="InfoBar" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="transparent">
-        <eLabel position="40,520" size="1200,165" backgroundColor="bg_bar" zPosition="-1" />
-        <eLabel position="40,520" size="1200,3" backgroundColor="gold_line" zPosition="0" />
-        <widget source="session.CurrentService" render="Label" position="65,535" size="780,44" font="Bold;34" foregroundColor="gold" backgroundColor="bg_bar" transparent="1" noWrap="1">
-            <convert type="ServiceName">Name</convert>
-        </widget>
-        <widget source="global.CurrentTime" render="Label" position="1040,535" size="175,44" font="Bold;34" halign="right" foregroundColor="white" backgroundColor="bg_bar" transparent="1">
-            <convert type="ClockToText">Default</convert>
-        </widget>
-        <widget source="global.CurrentTime" render="Label" position="860,545" size="175,26" font="Regular;18" halign="right" foregroundColor="dim" backgroundColor="bg_bar" transparent="1">
-            <convert type="ClockToText">Format:%d %b %Y</convert>
-        </widget>
-        <widget source="session.Event_Now" render="Label" position="65,592" size="110,30" font="Bold;22" foregroundColor="gold_soft" backgroundColor="bg_bar" transparent="1">
-            <convert type="EventTime">StartTime</convert>
-            <convert type="ClockToText">Default</convert>
-        </widget>
-        <widget source="session.Event_Now" render="Label" position="180,592" size="820,30" font="Regular;22" foregroundColor="white" backgroundColor="bg_bar" transparent="1" noWrap="1">
-            <convert type="EventName">Name</convert>
-        </widget>
-        <widget source="session.Event_Now" render="Progress" position="65,628" size="1150,5" foregroundColor="gold" backgroundColor="#00262a36">
-            <convert type="EventTime">Progress</convert>
-        </widget>
-        <widget source="session.Event_Next" render="Label" position="65,642" size="110,26" font="Regular;19" foregroundColor="dim" backgroundColor="bg_bar" transparent="1">
-            <convert type="EventTime">StartTime</convert>
-            <convert type="ClockToText">Default</convert>
-        </widget>
-        <widget source="session.Event_Next" render="Label" position="180,642" size="820,26" font="Regular;19" foregroundColor="dim" backgroundColor="bg_bar" transparent="1" noWrap="1">
-            <convert type="EventName">Name</convert>
-        </widget>
-        <eLabel text="MizOS 1.0 Lite" position="1020,644" size="195,24" font="Bold;16" halign="right" foregroundColor="gold_soft" backgroundColor="bg_bar" transparent="1" />
-    </screen>
+  <screen name="InfoBar" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="transparent">
+    <eLabel position="60,835" size="1800,195" backgroundColor="bg_bar" zPosition="-2" />
+    <eLabel position="60,835" size="1800,3" backgroundColor="gold_line" zPosition="-1" />
+    <eLabel text="MizOS" position="95,855" size="220,42" font="Bold;32" foregroundColor="gold" backgroundColor="bg_bar" transparent="1" zPosition="2" />
+    <widget source="session.CurrentService" render="Label" position="330,852" size="1180,48" font="Bold;36" foregroundColor="white" backgroundColor="bg_bar" transparent="1" noWrap="1" zPosition="2">
+      <convert type="ServiceName">Name</convert>
+    </widget>
+    <widget source="global.CurrentTime" render="Label" position="1540,852" size="280,48" font="Bold;34" foregroundColor="gold" backgroundColor="bg_bar" halign="right" transparent="1" zPosition="2">
+      <convert type="ClockToText">Default</convert>
+    </widget>
+    <widget source="session.Event_Now" render="Label" position="95,918" size="1320,40" font="Regular;28" foregroundColor="white" backgroundColor="bg_bar" transparent="1" noWrap="1" zPosition="2">
+      <convert type="EventName">Name</convert>
+    </widget>
+    <widget source="session.Event_Now" render="Label" position="1440,918" size="380,40" font="Regular;26" foregroundColor="gold_soft" backgroundColor="bg_bar" halign="right" transparent="1" zPosition="2">
+      <convert type="EventTime">Remaining</convert>
+    </widget>
+    <widget source="session.Event_Now" render="Progress" position="95,965" size="1725,6" foregroundColor="gold" backgroundColor="#00262a34" zPosition="2">
+      <convert type="EventTime">Progress</convert>
+    </widget>
+    <widget source="session.Event_Next" render="Label" position="95,980" size="1500,36" font="Regular;24" foregroundColor="muted" backgroundColor="bg_bar" transparent="1" noWrap="1" zPosition="2">
+      <convert type="EventName">Name</convert>
+    </widget>
+  </screen>
 
-    <!-- MizOS Main & Sub Menus (Logo Clean on LEFT, source="Title") -->
-    <screen name="Menu" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="bg_obsidian">
-        <eLabel position="0,0" size="1280,4" backgroundColor="gold_line" zPosition="2" />
-        <ePixmap pixmap="MizOS/logo.png" scale="1" position="95,120" size="280,280" alphatest="blend" zPosition="2" />
-        <widget source="global.CurrentTime" render="Label" position="95,435" size="280,52" font="Bold;44" halign="center" foregroundColor="white" backgroundColor="bg_obsidian" transparent="1">
-            <convert type="ClockToText">Default</convert>
-        </widget>
-        <widget source="global.CurrentTime" render="Label" position="95,492" size="280,30" font="Regular;20" halign="center" foregroundColor="gold_soft" backgroundColor="bg_obsidian" transparent="1">
-            <convert type="ClockToText">Format:%A, %d %B</convert>
-        </widget>
-        <eLabel position="460,85" size="730,545" backgroundColor="bg_card" zPosition="-2" />
-        <eLabel position="460,85" size="730,3" backgroundColor="gold_line" zPosition="1" />
-        <widget source="Title" render="Label" zPosition="2" position="485,102" size="680,44" font="Bold;30" foregroundColor="gold" backgroundColor="bg_card" transparent="1" />
-        <widget source="menu" render="Listbox" zPosition="2" position="485,165" size="680,440" itemHeight="48" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="bg_card" foregroundColor="white" backgroundColorSelected="gold" foregroundColorSelected="dark_text" transparent="0">
-            <convert type="TemplatedMultiContent">
-                {"template": [
-                    MultiContentEntryText(pos=(20, 9), size=(640, 32), font=0, flags=RT_HALIGN_LEFT|RT_VALIGN_CENTER, text=0, color=0x00f4f5f7, color_sel=0x000b0c10, backcolor_sel=0x00d4af6a)
-                ],
-                "fonts": [gFont("Regular", 24)],
-                "itemHeight": 48}
-            </convert>
-        </widget>
-        <eLabel text="MizOS 1.0 Lite  |  by mizouh1984" position="95,645" size="1095,28" font="Regular;17" foregroundColor="dim" backgroundColor="bg_obsidian" transparent="1" />
-    </screen>
+  <screen name="Menu" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="bg_obsidian">
+    <eLabel position="0,0" size="1920,1080" backgroundColor="bg_obsidian" zPosition="-3" />
+    <eLabel position="80,70" size="1760,940" backgroundColor="bg_card" zPosition="-2" />
+    <eLabel position="80,70" size="1760,4" backgroundColor="gold_line" zPosition="-1" />
+    <ePixmap pixmap="MizOS/logo.png" position="160,260" size="380,380" scale="1" alphatest="blend" zPosition="2" />
+    <eLabel text="MizOS 1.0" position="140,665" size="420,45" font="Bold;32" foregroundColor="gold" backgroundColor="bg_card" halign="center" transparent="1" zPosition="2" />
+    <widget source="Title" render="Label" position="640,120" size="1120,60" font="Bold;42" foregroundColor="gold" backgroundColor="bg_card" transparent="1" zPosition="2" />
+    <eLabel position="640,192" size="1120,2" backgroundColor="gold_line" zPosition="-1" />
+    <widget source="menu" render="Listbox" position="640,220" size="1120,740" scrollbarMode="showOnDemand" enableWrapAround="1" backgroundColor="bg_card" transparent="0" zPosition="2">
+      <convert type="TemplatedMultiContent">
+        {"template": [
+          MultiContentEntryText(pos=(28, 12), size=(1060, 48), font=0, flags=RT_HALIGN_LEFT|RT_VALIGN_CENTER, text=0, color=0x00f4f5f7, color_sel=0x00000000, backcolor_sel=0x00c89d4c)
+        ],
+        "fonts": [gFont("Regular", 32)],
+        "itemHeight": 72}
+      </convert>
+    </widget>
+  </screen>
 
-    <!-- MizOS Channel Selection (source="key_*", fixed size="12,24") -->
-    <screen name="ChannelSelection" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="bg_obsidian">
-        <eLabel position="0,0" size="1280,4" backgroundColor="gold_line" />
-        <widget source="Title" render="Label" zPosition="2" position="50,30" size="900,42" font="Bold;30" foregroundColor="gold" backgroundColor="bg_obsidian" transparent="1" />
-        <widget source="global.CurrentTime" render="Label" position="1050,30" size="180,42" font="Bold;30" halign="right" foregroundColor="white" backgroundColor="bg_obsidian" transparent="1">
-            <convert type="ClockToText">Default</convert>
-        </widget>
-        <eLabel position="50,90" size="700,550" backgroundColor="bg_card" zPosition="-2" />
-        <widget name="list" zPosition="2" position="65,105" size="670,520" serviceItemHeight="38" serviceNameFont="Regular;22" serviceNumberFont="Bold;22" serviceInfoFont="Regular;19" foregroundColor="white" foregroundColorServiceNotAvail="dim" foregroundColorEvent="gold_soft" foregroundColorEventSelected="dark_text" backgroundColor="bg_card" backgroundColorSelected="gold" foregroundColorSelected="dark_text" scrollbarMode="showOnDemand" transparent="1" />
-        <eLabel position="775,90" size="455,550" backgroundColor="bg_card" zPosition="-2" />
-        <widget source="ServiceEvent" render="Label" zPosition="2" position="800,115" size="405,40" font="Bold;24" foregroundColor="gold" backgroundColor="bg_card" transparent="1" noWrap="1">
-            <convert type="EventName">Name</convert>
-        </widget>
-        <widget source="ServiceEvent" render="Label" zPosition="2" position="800,165" size="405,280" font="Regular;19" foregroundColor="white" backgroundColor="bg_card" transparent="1">
-            <convert type="EventName">ExtendedDescription</convert>
-        </widget>
-        <ePixmap pixmap="MizOS/logo.png" scale="1" position="920,465" size="155,155" alphatest="blend" />
-        <eLabel position="50,662" size="12,24" backgroundColor="red" />
-        <widget source="key_red" render="Label" position="70,660" size="220,28" font="Regular;19" foregroundColor="white" transparent="1" />
-        <eLabel position="310,662" size="12,24" backgroundColor="green" />
-        <widget source="key_green" render="Label" position="330,660" size="220,28" font="Regular;19" foregroundColor="white" transparent="1" />
-        <eLabel position="570,662" size="12,24" backgroundColor="yellow" />
-        <widget source="key_yellow" render="Label" position="590,660" size="220,28" font="Regular;19" foregroundColor="white" transparent="1" />
-        <eLabel position="830,662" size="12,24" backgroundColor="blue" />
-        <widget source="key_blue" render="Label" position="850,660" size="220,28" font="Regular;19" foregroundColor="white" transparent="1" />
-    </screen>
+  <screen name="Setup" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="bg_obsidian">
+    <eLabel position="0,0" size="1920,1080" backgroundColor="bg_obsidian" zPosition="-3" />
+    <eLabel position="90,70" size="1740,940" backgroundColor="bg_card" zPosition="-2" />
+    <eLabel position="90,70" size="1740,4" backgroundColor="gold_line" zPosition="-1" />
+    <widget source="Title" render="Label" position="140,100" size="1640,56" font="Bold;40" foregroundColor="gold" backgroundColor="bg_card" transparent="1" zPosition="2" />
+    <eLabel position="140,168" size="1640,2" backgroundColor="gold_line" zPosition="-1" />
+    <widget name="config" position="140,195" size="1640,620" itemHeight="54" font="Regular;28" valueFont="Bold;28" scrollbarMode="showOnDemand" backgroundColor="bg_card" foregroundColor="white" backgroundColorSelected="gold" foregroundColorSelected="dark_text" zPosition="2" />
+    <widget name="description" position="140,835" size="1640,80" font="Regular;26" foregroundColor="gold_soft" backgroundColor="bg_card" transparent="1" zPosition="2" />
+    <eLabel position="140,942" size="16,32" backgroundColor="red" zPosition="2" />
+    <widget source="key_red" render="Label" position="168,938" size="360,40" font="Regular;26" foregroundColor="white" backgroundColor="bg_card" transparent="1" zPosition="2" />
+    <eLabel position="560,942" size="16,32" backgroundColor="green" zPosition="2" />
+    <widget source="key_green" render="Label" position="588,938" size="360,40" font="Regular;26" foregroundColor="white" backgroundColor="bg_card" transparent="1" zPosition="2" />
+    <eLabel position="980,942" size="16,32" backgroundColor="yellow" zPosition="2" />
+    <widget source="key_yellow" render="Label" position="1008,938" size="360,40" font="Regular;26" foregroundColor="white" backgroundColor="bg_card" transparent="1" zPosition="2" />
+    <eLabel position="1400,942" size="16,32" backgroundColor="blue" zPosition="2" />
+    <widget source="key_blue" render="Label" position="1428,938" size="360,40" font="Regular;26" foregroundColor="white" backgroundColor="bg_card" transparent="1" zPosition="2" />
+  </screen>
 
-    <!-- MizOS InformationDistribution (OE-Alliance 5.6 About Screen) -->
-    <screen name="InformationDistribution" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="bg_obsidian">
-        <eLabel position="0,0" size="1280,4" backgroundColor="gold_line" />
-        <ePixmap pixmap="MizOS/logo.png" scale="1" position="95,150" size="280,280" alphatest="blend" />
-        <eLabel text="MizOS 1.0 Lite" position="95,455" size="280,38" font="Bold;28" halign="center" foregroundColor="gold" transparent="1" />
-        <eLabel text="by mizouh1984" position="95,495" size="280,28" font="Regular;19" halign="center" foregroundColor="dim" transparent="1" />
-        <widget source="Title" render="Label" zPosition="2" position="440,40" size="760,40" font="Bold;28" foregroundColor="gold" transparent="1" />
-        <widget name="information" zPosition="2" position="440,100" size="760,540" font="Regular;20" splitPosition="330" backgroundColor="bg_card" foregroundColor="white" />
-        <eLabel position="440,662" size="12,24" backgroundColor="red" />
-        <widget source="key_red" render="Label" position="460,660" size="180,30" font="Regular;19" foregroundColor="white" transparent="1" />
-        <eLabel position="650,662" size="12,24" backgroundColor="yellow" />
-        <widget source="key_yellow" render="Label" position="670,660" size="180,30" font="Regular;19" foregroundColor="white" transparent="1" />
-    </screen>
+  <screen name="ChoiceBox" position="center,center" size="1100,720" backgroundColor="bg_card" title="">
+    <eLabel position="0,0" size="1100,720" backgroundColor="bg_card" zPosition="-2" />
+    <eLabel position="0,0" size="1100,4" backgroundColor="gold_line" zPosition="-1" />
+    <widget name="text" position="40,28" size="1020,76" font="Bold;30" foregroundColor="gold" backgroundColor="bg_card" transparent="1" zPosition="2" />
+    <widget name="list" position="40,120" size="1020,560" font="Regular;30" itemHeight="54" scrollbarMode="showOnDemand" backgroundColor="bg_card" foregroundColor="white" backgroundColorSelected="gold" foregroundColorSelected="dark_text" zPosition="2" />
+  </screen>
 
-    <!-- MizOS Volume Bar -->
-    <screen name="Volume" position="440,40" size="400,60" flags="wfNoBorder" backgroundColor="bg_bar">
-        <eLabel position="0,0" size="400,3" backgroundColor="gold_line" />
-        <eLabel text="VOL" position="20,16" size="70,30" font="Bold;22" foregroundColor="gold" backgroundColor="bg_bar" transparent="1" />
-        <widget name="Volume" position="95,25" size="280,12" foregroundColor="gold" backgroundColor="#00262a36" />
-    </screen>
+  <screen name="PluginBrowser" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="bg_obsidian">
+    <eLabel position="0,0" size="1920,1080" backgroundColor="bg_obsidian" zPosition="-3" />
+    <eLabel position="90,70" size="1740,940" backgroundColor="bg_card" zPosition="-2" />
+    <eLabel position="90,70" size="1740,4" backgroundColor="gold_line" zPosition="-1" />
+    <widget source="Title" render="Label" position="140,100" size="1640,56" font="Bold;40" foregroundColor="gold" backgroundColor="bg_card" transparent="1" zPosition="2" />
+    <eLabel position="140,168" size="1640,2" backgroundColor="gold_line" zPosition="-1" />
+    <widget name="list" position="140,195" size="1640,720" scrollbarMode="showOnDemand" backgroundColor="bg_card" foregroundColor="white" backgroundColorSelected="gold" foregroundColorSelected="dark_text" zPosition="2" />
+    <eLabel position="140,942" size="16,32" backgroundColor="red" zPosition="2" />
+    <widget source="key_red" render="Label" position="168,938" size="360,40" font="Regular;26" foregroundColor="white" backgroundColor="bg_card" transparent="1" zPosition="2" />
+    <eLabel position="560,942" size="16,32" backgroundColor="green" zPosition="2" />
+    <widget source="key_green" render="Label" position="588,938" size="360,40" font="Regular;26" foregroundColor="white" backgroundColor="bg_card" transparent="1" zPosition="2" />
+    <eLabel position="980,942" size="16,32" backgroundColor="yellow" zPosition="2" />
+    <widget source="key_yellow" render="Label" position="1008,938" size="360,40" font="Regular;26" foregroundColor="white" backgroundColor="bg_card" transparent="1" zPosition="2" />
+    <eLabel position="1400,942" size="16,32" backgroundColor="blue" zPosition="2" />
+    <widget source="key_blue" render="Label" position="1428,938" size="360,40" font="Regular;26" foregroundColor="white" backgroundColor="bg_card" transparent="1" zPosition="2" />
+  </screen>
 
-    <!-- MizOS Mute -->
-    <screen name="Mute" position="1130,40" size="110,50" flags="wfNoBorder" backgroundColor="bg_bar">
-        <eLabel text="MUTE" position="0,0" size="110,50" font="Bold;20" halign="center" valign="center" foregroundColor="gold" backgroundColor="bg_bar" />
-    </screen>
+  <screen name="InformationDistribution" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="bg_obsidian">
+    <eLabel position="0,0" size="1920,1080" backgroundColor="bg_obsidian" zPosition="-3" />
+    <eLabel position="90,70" size="1740,940" backgroundColor="bg_card" zPosition="-2" />
+    <eLabel position="90,70" size="1740,4" backgroundColor="gold_line" zPosition="-1" />
+    <ePixmap pixmap="MizOS/logo.png" position="150,240" size="360,360" scale="1" alphatest="blend" zPosition="2" />
+    <widget source="Title" render="Label" position="580,120" size="1180,60" font="Bold;42" foregroundColor="gold" backgroundColor="bg_card" transparent="1" zPosition="2" />
+    <eLabel position="580,192" size="1180,2" backgroundColor="gold_line" zPosition="-1" />
+    <widget name="information" splitPosition="420" position="580,220" size="1180,720" font="Regular;28" itemHeight="46" scrollbarMode="showOnDemand" backgroundColor="bg_card" foregroundColor="white" zPosition="2" />
+  </screen>
 
-    <!-- MizOS MessageBox -->
-    <screen name="MessageBox" position="center,center" size="700,260" title="MizOS">
-        <widget name="text" position="30,30" size="640,120" font="Regular;22" foregroundColor="white" transparent="1" />
-        <widget name="list" zPosition="2" position="30,160" size="640,80" itemHeight="36" scrollbarMode="showOnDemand" backgroundColor="bg_card" foregroundColor="white" backgroundColorSelected="gold" foregroundColorSelected="dark_text" transparent="1" />
-    </screen>
+  <screen name="Volume" position="center,60" size="760,86" flags="wfNoBorder" backgroundColor="bg_card">
+    <eLabel position="0,0" size="760,86" backgroundColor="bg_card" zPosition="-2" />
+    <eLabel position="0,0" size="760,3" backgroundColor="gold_line" zPosition="-1" />
+    <widget name="Volume" position="36,34" size="560,18" foregroundColor="gold" backgroundColor="#00262a34" zPosition="2" />
+    <widget name="VolumeText" position="616,20" size="110,44" font="Bold;32" foregroundColor="gold" backgroundColor="bg_card" halign="right" transparent="1" zPosition="2" />
+  </screen>
+
+  <screen name="Mute" position="1780,60" size="90,90" flags="wfNoBorder" backgroundColor="bg_card">
+    <eLabel position="0,0" size="90,90" backgroundColor="bg_card" zPosition="-2" />
+    <eLabel text="M" position="0,12" size="90,66" font="Bold;44" foregroundColor="gold" backgroundColor="bg_card" halign="center" valign="center" transparent="1" zPosition="2" />
+  </screen>
+
+  <screen name="MessageBox" position="center,center" size="1100,460" backgroundColor="bg_card">
+    <eLabel position="0,0" size="960,420" backgroundColor="bg_card" zPosition="-2" />
+    <eLabel position="0,0" size="960,4" backgroundColor="gold_line" zPosition="-1" />
+    <widget name="text" position="48,44" size="864,190" font="Regular;30" foregroundColor="white" backgroundColor="bg_card" transparent="1" zPosition="2" />
+    <widget name="list" position="48,255" size="864,135" font="Bold;30" itemHeight="54" backgroundColor="bg_card" foregroundColor="white" backgroundColorSelected="#c89d4c" foregroundColorSelected="#000000" zPosition="2" />
+  </screen>
+
+  <screen name="VirtualKeyBoard" position="center,center" size="1260,640" backgroundColor="bg_card" title="">
+    <eLabel position="0,0" size="1260,640" backgroundColor="bg_card" zPosition="-2" />
+    <eLabel position="0,0" size="1260,4" backgroundColor="gold_line" zPosition="-1" />
+    <widget name="header" position="40,22" size="1180,44" font="Bold;30" foregroundColor="gold" backgroundColor="bg_card" transparent="1" zPosition="2" />
+    <widget name="text" position="40,80" size="1180,58" font="Bold;32" foregroundColor="white" backgroundColor="#001a1d26" transparent="0" zPosition="2" />
+    <widget name="list" position="40,160" size="1180,400" selectionDisabled="1" transparent="1" zPosition="2" />
+    <widget name="locale" position="40,580" size="1180,38" font="Regular;24" foregroundColor="gold_soft" backgroundColor="bg_card" transparent="1" zPosition="2" />
+  </screen>
+
+
+	<screen name="ChannelSelection" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="#0B0C10">
+		<eLabel position="0,0" size="1920,1080" backgroundColor="#0B0C10" zPosition="-5" />
+		<eLabel position="40,34" size="1840,3" backgroundColor="#D4AF6A" zPosition="-1" />
+		<eLabel position="40,986" size="1840,2" backgroundColor="#3B404C" zPosition="-1" />
+
+		<!-- Left Executive Card -->
+		<eLabel position="40,56" size="600,912" backgroundColor="#12141C" zPosition="-3" />
+		<eLabel position="40,56" size="600,3" backgroundColor="#D4AF6A" zPosition="-2" />
+		<eLabel position="58,74" size="564,316" backgroundColor="#D4AF6A" zPosition="-1" />
+		<widget source="session.VideoPicture" render="Pig" position="61,77" size="558,310" backgroundColor="#000000" zPosition="2" />
+
+		<widget source="ServiceEvent" render="Picon" position="61,406" size="120,72" alphatest="blend" zPosition="2">
+			<convert type="ServiceName">Reference</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="196,408" size="424,42" font="Bold;30" foregroundColor="#D4AF6A" backgroundColor="#12141C" transparent="1" noWrap="1" zPosition="2">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="196,450" size="424,28" font="Regular;20" foregroundColor="#9DA5B4" backgroundColor="#12141C" transparent="1" noWrap="1" zPosition="2">
+			<convert type="PliExtraInfo">OrbitalPosition</convert>
+		</widget>
+
+		<!-- SNR / AGC -->
+		<eLabel position="61,494" size="558,2" backgroundColor="#252A36" zPosition="1" />
+		<eLabel text="SNR" position="61,508" size="60,26" font="Bold;19" foregroundColor="#D4AF6A" backgroundColor="#12141C" transparent="1" zPosition="2" />
+		<widget source="session.FrontendStatus" render="Progress" position="124,515" size="150,12" backgroundColor="#252A36" foregroundColor="#D4AF6A" borderWidth="0" zPosition="2">
+			<convert type="FrontendInfo">SNR</convert>
+		</widget>
+		<widget source="session.FrontendStatus" render="Label" position="280,508" size="56,26" font="Bold;18" foregroundColor="#FFFFFF" backgroundColor="#12141C" halign="right" transparent="1" zPosition="2">
+			<convert type="FrontendInfo">SNR</convert>
+		</widget>
+		<eLabel text="AGC" position="352,508" size="60,26" font="Bold;19" foregroundColor="#7FD18B" backgroundColor="#12141C" transparent="1" zPosition="2" />
+		<widget source="session.FrontendStatus" render="Progress" position="414,515" size="148,12" backgroundColor="#252A36" foregroundColor="#7FD18B" borderWidth="0" zPosition="2">
+			<convert type="FrontendInfo">AGC</convert>
+		</widget>
+		<widget source="session.FrontendStatus" render="Label" position="566,508" size="54,26" font="Bold;18" foregroundColor="#FFFFFF" backgroundColor="#12141C" halign="right" transparent="1" zPosition="2">
+			<convert type="FrontendInfo">AGC</convert>
+		</widget>
+
+		<!-- NOW EPG -->
+		<eLabel position="61,552" size="4,266" backgroundColor="#D4AF6A" zPosition="2" />
+		<widget source="ServiceEvent" render="Label" position="78,552" size="420,34" font="Bold;24" foregroundColor="#FFFFFF" backgroundColor="#12141C" transparent="1" noWrap="1" zPosition="2">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="500,556" size="120,28" font="Regular;20" foregroundColor="#D4AF6A" backgroundColor="#12141C" halign="right" transparent="1" zPosition="2">
+			<convert type="EventTime">Remaining</convert>
+			<convert type="RemainingToText">InMinutes</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Progress" position="78,594" size="540,7" backgroundColor="#252A36" foregroundColor="#D4AF6A" borderWidth="0" zPosition="2">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="78,612" size="540,204" font="Regular;22" foregroundColor="#D4DAE3" backgroundColor="#12141C" transparent="1" valign="top" zPosition="2">
+			<convert type="EventName">ExtendedDescription</convert>
+		</widget>
+
+		<!-- NEXT EPG -->
+		<eLabel position="61,834" size="558,2" backgroundColor="#252A36" zPosition="1" />
+		<eLabel text="NEXT" position="61,850" size="82,28" font="Bold;18" foregroundColor="#D4AF6A" backgroundColor="#1E222B" halign="center" valign="center" zPosition="2" />
+		<widget source="ServiceEvent" render="Label" position="156,848" size="464,32" font="Bold;22" foregroundColor="#E5E9F0" backgroundColor="#12141C" transparent="1" noWrap="1" zPosition="2">
+			<convert type="EventName">NextEvent</convert>
+		</widget>
+		<widget source="ServiceEvent" render="Label" position="61,890" size="558,64" font="Regular;20" foregroundColor="#9DA5B4" backgroundColor="#12141C" transparent="1" valign="top" zPosition="2">
+			<convert type="EventName">NextEventDescription</convert>
+		</widget>
+
+		<!-- Right Dominant Channel Browser -->
+		<eLabel position="664,56" size="1216,912" backgroundColor="#12141C" zPosition="-3" />
+		<eLabel position="664,56" size="1216,3" backgroundColor="#D4AF6A" zPosition="-2" />
+		<widget source="Title" render="Label" position="696,74" size="760,46" font="Bold;34" foregroundColor="#D4AF6A" backgroundColor="#12141C" transparent="1" noWrap="1" zPosition="2" />
+		<eLabel text="M2 • MizOS" position="1460,82" size="180,34" font="Bold;22" foregroundColor="#9DA5B4" backgroundColor="#12141C" halign="right" transparent="1" zPosition="2" />
+		<widget source="global.CurrentTime" render="Label" position="1655,74" size="195,46" font="Bold;36" foregroundColor="#FFFFFF" backgroundColor="#12141C" halign="right" transparent="1" zPosition="2">
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<eLabel position="696,132" size="1152,2" backgroundColor="#252A36" zPosition="1" />
+
+		<widget name="list" position="688,150" size="1168,798" serviceItemHeight="54" serviceNumberFont="Bold;26" serviceNameFont="Regular;27" serviceInfoFont="Regular;23" colorServiceDescription="#D4AF6A" colorServiceDescriptionSelected="#000000" colorEventProgressbar="#D4AF6A" colorEventProgressbarSelected="#000000" colorEventProgressbarBorder="#3B404C" colorEventProgressbarBorderSelected="#000000" foregroundColor="#F0F0F0" foregroundColorSelected="#000000" backgroundColor="#12141C" backgroundColorSelected="#c89d4c" scrollbarMode="showOnDemand" transparent="0" zPosition="2" />
+
+		<!-- Slim Footer Color Bar -->
+		<eLabel position="40,1004" size="24,24" backgroundColor="#E04F4F" zPosition="2" />
+		<widget source="key_red" render="Label" position="74,998" size="300,38" font="Regular;24" foregroundColor="#FFFFFF" backgroundColor="#0B0C10" transparent="1" valign="center" zPosition="2" />
+		<eLabel position="410,1004" size="24,24" backgroundColor="#4EC978" zPosition="2" />
+		<widget source="key_green" render="Label" position="444,998" size="300,38" font="Regular;24" foregroundColor="#FFFFFF" backgroundColor="#0B0C10" transparent="1" valign="center" zPosition="2" />
+		<eLabel position="780,1004" size="24,24" backgroundColor="#D4AF6A" zPosition="2" />
+		<widget source="key_yellow" render="Label" position="814,998" size="300,38" font="Regular;24" foregroundColor="#D4AF6A" backgroundColor="#0B0C10" transparent="1" valign="center" zPosition="2" />
+		<eLabel position="1150,1004" size="24,24" backgroundColor="#4C8BF5" zPosition="2" />
+		<widget source="key_blue" render="Label" position="1184,998" size="300,38" font="Regular;24" foregroundColor="#FFFFFF" backgroundColor="#0B0C10" transparent="1" valign="center" zPosition="2" />
+		<eLabel text="OK ×2 EPG • MENU Options" position="1560,998" size="320,38" font="Regular;19" foregroundColor="#9DA5B4" backgroundColor="#0B0C10" halign="right" transparent="1" valign="center" zPosition="2" />
+	</screen>
+
+
+	<screen name="SecondInfoBar" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="transparent">
+		<eLabel position="80,80" size="1760,920" backgroundColor="#0B0C10" zPosition="-3" />
+		<eLabel position="80,80" size="1760,4" backgroundColor="#D4AF6A" zPosition="-1" />
+		<eLabel position="80,996" size="1760,4" backgroundColor="#D4AF6A" zPosition="-1" />
+		<eLabel position="80,210" size="1760,2" backgroundColor="#3B404C" zPosition="-1" />
+		<eLabel position="1290,224" size="2,756" backgroundColor="#3B404C" zPosition="-1" />
+
+		<widget source="session.CurrentService" render="Picon" position="110,98" size="160,96" alphatest="blend" zPosition="2">
+			<convert type="ServiceName">Reference</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="295,98" size="1020,54" font="Bold;40" foregroundColor="#D4AF6A" backgroundColor="#0B0C10" transparent="1" noWrap="1" zPosition="2">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<widget source="session.CurrentService" render="Label" position="295,156" size="800,34" font="Regular;24" foregroundColor="#C8CDD6" backgroundColor="#0B0C10" transparent="1" noWrap="1" zPosition="2">
+			<convert type="PliExtraInfo">OrbitalPosition</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1410,98" size="390,52" font="Bold;42" foregroundColor="#FFFFFF" backgroundColor="#0B0C10" halign="right" transparent="1" zPosition="2">
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="global.CurrentTime" render="Label" position="1380,154" size="420,34" font="Regular;24" foregroundColor="#D4AF6A" backgroundColor="#0B0C10" halign="right" transparent="1" zPosition="2">
+			<convert type="ClockToText">Date</convert>
+		</widget>
+
+		<eLabel text="NOW" position="115,238" size="106,36" font="Bold;24" foregroundColor="#0B0C10" backgroundColor="#D4AF6A" halign="center" valign="center" zPosition="2" />
+		<widget source="session.Event_Now" render="Label" position="240,232" size="760,46" font="Bold;32" foregroundColor="#FFFFFF" backgroundColor="#0B0C10" transparent="1" noWrap="1" zPosition="2">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="1010,236" size="255,38" font="Regular;24" foregroundColor="#D4AF6A" backgroundColor="#0B0C10" halign="right" transparent="1" zPosition="2">
+			<convert type="EventTime">Remaining</convert>
+			<convert type="RemainingToText">InMinutes</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Progress" position="115,288" size="1150,10" backgroundColor="#252A36" foregroundColor="#D4AF6A" borderWidth="0" zPosition="2">
+			<convert type="EventTime">Progress</convert>
+		</widget>
+		<widget source="session.Event_Now" render="Label" position="115,312" size="1150,280" font="Regular;27" foregroundColor="#E5E9F0" backgroundColor="#0B0C10" transparent="1" valign="top" zPosition="2">
+			<convert type="EventName">ExtendedDescription</convert>
+		</widget>
+
+		<eLabel position="115,606" size="1150,2" backgroundColor="#3B404C" zPosition="1" />
+
+		<eLabel text="NEXT" position="115,628" size="106,36" font="Bold;24" foregroundColor="#D4AF6A" backgroundColor="#1E222B" halign="center" valign="center" zPosition="2" />
+		<widget source="session.Event_Next" render="Label" position="240,622" size="740,46" font="Bold;30" foregroundColor="#F0F0F0" backgroundColor="#0B0C10" transparent="1" noWrap="1" zPosition="2">
+			<convert type="EventName">Name</convert>
+		</widget>
+		<widget source="session.Event_Next" render="Label" position="990,626" size="275,38" font="Regular;24" foregroundColor="#9DA5B4" backgroundColor="#0B0C10" halign="right" transparent="1" zPosition="2">
+			<convert type="EventTime">StartTime</convert>
+			<convert type="ClockToText">Default</convert>
+		</widget>
+		<widget source="session.Event_Next" render="Label" position="115,682" size="1150,270" font="Regular;25" foregroundColor="#C8CDD6" backgroundColor="#0B0C10" transparent="1" valign="top" zPosition="2">
+			<convert type="EventName">ExtendedDescription</convert>
+		</widget>
+
+		<eLabel text="SIGNAL &amp; INFO" position="1325,238" size="475,38" font="Bold;26" foregroundColor="#D4AF6A" backgroundColor="#0B0C10" transparent="1" zPosition="2" />
+		<eLabel text="SNR" position="1325,304" size="90,34" font="Bold;24" foregroundColor="#FFFFFF" backgroundColor="#0B0C10" transparent="1" zPosition="2" />
+		<widget source="session.FrontendStatus" render="Label" position="1670,304" size="130,34" font="Bold;24" foregroundColor="#D4AF6A" backgroundColor="#0B0C10" halign="right" transparent="1" zPosition="2">
+			<convert type="FrontendInfo">SNR</convert>
+		</widget>
+		<widget source="session.FrontendStatus" render="Progress" position="1325,346" size="475,16" backgroundColor="#252A36" foregroundColor="#D4AF6A" borderWidth="0" zPosition="2">
+			<convert type="FrontendInfo">SNR</convert>
+		</widget>
+		<eLabel text="AGC" position="1325,392" size="90,34" font="Bold;24" foregroundColor="#FFFFFF" backgroundColor="#0B0C10" transparent="1" zPosition="2" />
+		<widget source="session.FrontendStatus" render="Label" position="1670,392" size="130,34" font="Bold;24" foregroundColor="#7FD18B" backgroundColor="#0B0C10" halign="right" transparent="1" zPosition="2">
+			<convert type="FrontendInfo">AGC</convert>
+		</widget>
+		<widget source="session.FrontendStatus" render="Progress" position="1325,434" size="475,16" backgroundColor="#252A36" foregroundColor="#7FD18B" borderWidth="0" zPosition="2">
+			<convert type="FrontendInfo">AGC</convert>
+		</widget>
+		<eLabel position="1325,486" size="475,2" backgroundColor="#3B404C" zPosition="1" />
+		<eLabel text="Resolution" position="1325,512" size="220,36" font="Regular;24" foregroundColor="#9DA5B4" backgroundColor="#0B0C10" transparent="1" zPosition="2" />
+		<widget source="session.CurrentService" render="Label" position="1540,512" size="260,36" font="Bold;26" foregroundColor="#FFFFFF" backgroundColor="#0B0C10" halign="right" transparent="1" zPosition="2">
+			<convert type="ServiceInfo">VideoWidth</convert>
+		</widget>
+		<eLabel text="MizOS 1.0 • FHD" position="1325,930" size="475,36" font="Bold;22" foregroundColor="#D4AF6A" backgroundColor="#0B0C10" halign="center" transparent="1" zPosition="2" />
+	</screen>
+
 </skin>

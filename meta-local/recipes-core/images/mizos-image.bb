@@ -24,7 +24,7 @@ IMAGE_INSTALL:remove = "openatv-version-info"
 BAD_RECOMMENDATIONS += "openatv-version-info"
 
 mizos_set_version() {
-    printf "distro=MizOS\nbox_type=${MACHINE}\nversion=1.0\ncomment=MizOS Lite\n" > ${IMAGE_ROOTFS}/etc/image-version
+    printf "distro=MizOS\nbox_type=${MACHINE}\nversion=1.0\ncomment=MizOS\n" > ${IMAGE_ROOTFS}/etc/image-version
 }
 ROOTFS_POSTPROCESS_COMMAND += "mizos_set_version;"
 
@@ -76,4 +76,18 @@ mizos_final_clean() {
     rm -f "${IMAGE_ROOTFS}/usr/share/backdrop.mvi" "${IMAGE_ROOTFS}/usr/share/mizos-boot/backdrop.mvi"
     rm -rf "${IMAGE_ROOTFS}/usr/share/enigma2/MetrixHD"
     rm -rf "${IMAGE_ROOTFS}/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter"
+
+    if [ -d "${IMAGE_ROOTFS}/usr/lib/locale" ]; then
+        for d in "${IMAGE_ROOTFS}/usr/lib/locale"/*; do
+            base="$(basename "$d")"
+            case "$base" in
+                C.UTF-8|C.utf8|POSIX|ar_*|en_GB|en_US|fr_FR) ;;
+                *) rm -rf "$d" ;;
+            esac
+        done
+    fi
+
+    [ -f "${IMAGE_ROOTFS}/usr/share/mizos-boot/bootlogo.mvi" ] && cp -f "${IMAGE_ROOTFS}/usr/share/mizos-boot/bootlogo.mvi" "${IMAGE_ROOTFS}/usr/share/bootlogo.mvi"
+    [ -f "${IMAGE_ROOTFS}/usr/share/mizos-boot/bootlogo_wait.mvi" ] && cp -f "${IMAGE_ROOTFS}/usr/share/mizos-boot/bootlogo_wait.mvi" "${IMAGE_ROOTFS}/usr/share/bootlogo_wait.mvi"
+    [ -f "$MIZOS_SRC/logo.png" ] && cp -f "$MIZOS_SRC/logo.png" "${IMAGE_ROOTFS}/usr/share/lcd.png"
 }
