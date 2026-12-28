@@ -165,16 +165,25 @@
   </screen>
 
 
-	<screen name="ChannelSelection" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="#0B0C10">
-		<eLabel position="0,0" size="1920,1080" backgroundColor="#0B0C10" zPosition="-5" />
+	<screen name="ChannelSelection" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="transparent">
+		<eLabel position="0,0" size="1920,77" backgroundColor="#0B0C10" zPosition="-5" />
+        <eLabel position="0,387" size="1920,693" backgroundColor="#0B0C10" zPosition="-5" />
+        <eLabel position="0,77" size="61,310" backgroundColor="#0B0C10" zPosition="-5" />
+        <eLabel position="619,77" size="1301,310" backgroundColor="#0B0C10" zPosition="-5" />
 		<eLabel position="40,34" size="1840,3" backgroundColor="#D4AF6A" zPosition="-1" />
 		<eLabel position="40,986" size="1840,2" backgroundColor="#3B404C" zPosition="-1" />
 
 		<!-- Left Executive Card -->
-		<eLabel position="40,56" size="600,912" backgroundColor="#12141C" zPosition="-3" />
+		<eLabel position="40,56" size="600,21" backgroundColor="#12141C" zPosition="-3" />
+        <eLabel position="40,387" size="600,581" backgroundColor="#12141C" zPosition="-3" />
+        <eLabel position="40,77" size="21,310" backgroundColor="#12141C" zPosition="-3" />
+        <eLabel position="619,77" size="21,310" backgroundColor="#12141C" zPosition="-3" />
 		<eLabel position="40,56" size="600,3" backgroundColor="#D4AF6A" zPosition="-2" />
-		<eLabel position="58,74" size="564,316" backgroundColor="#D4AF6A" zPosition="-1" />
-		<widget source="session.VideoPicture" render="Pig" position="61,77" size="558,310" backgroundColor="#000000" zPosition="2" />
+		<eLabel position="58,74" size="564,3" backgroundColor="#D4AF6A" zPosition="3" />
+        <eLabel position="58,387" size="564,3" backgroundColor="#D4AF6A" zPosition="3" />
+        <eLabel position="58,74" size="3,316" backgroundColor="#D4AF6A" zPosition="3" />
+        <eLabel position="619,74" size="3,316" backgroundColor="#D4AF6A" zPosition="3" />
+		<widget source="session.VideoPicture" render="Pig" position="61,77" size="558,310" backgroundColor="transparent" transparent="1" zPosition="2" />
 
 		<widget source="ServiceEvent" render="Picon" position="61,406" size="120,72" alphatest="blend" zPosition="2">
 			<convert type="ServiceName">Reference</convert>
@@ -329,4 +338,68 @@
 		<eLabel text="MizOS 1.0 • FHD" position="1325,930" size="475,36" font="Bold;22" foregroundColor="#D4AF6A" backgroundColor="#0B0C10" halign="center" transparent="1" zPosition="2" />
 	</screen>
 
+
+    <screen name="EventView" position="center,center" size="1520,660" flags="wfNoBorder" backgroundColor="transparent">
+        <eLabel position="0,0" size="1520,660" backgroundColor="#0B0C10" zPosition="-3" />
+        <eLabel position="0,0" size="1520,4" backgroundColor="#D4AF6A" zPosition="2" />
+        <eLabel position="0,656" size="1520,4" backgroundColor="#D4AF6A" zPosition="2" />
+        <eLabel position="0,0" size="3,660" backgroundColor="#3B404C" zPosition="2" />
+        <eLabel position="1517,0" size="3,660" backgroundColor="#3B404C" zPosition="2" />
+        <eLabel position="36,118" size="1448,2" backgroundColor="#3B404C" zPosition="1" />
+        <eLabel position="36,574" size="1448,2" backgroundColor="#3B404C" zPosition="1" />
+
+        <widget source="session.CurrentService" render="Picon" position="36,24" size="136,80" alphatest="blend" zPosition="2">
+            <convert type="ServiceName">Reference</convert>
+        </widget>
+        <widget name="channel" position="196,24" size="820,46" font="Bold;34" foregroundColor="#D4AF6A" backgroundColor="#0B0C10" transparent="1" noWrap="1" zPosition="2" />
+        <widget name="datetime" position="196,72" size="420,34" font="Regular;24" foregroundColor="#C8CDD6" backgroundColor="#0B0C10" transparent="1" noWrap="1" zPosition="2" />
+        <widget name="duration" position="630,72" size="220,34" font="Bold;24" foregroundColor="#7FD18B" backgroundColor="#0B0C10" transparent="1" noWrap="1" zPosition="2" />
+        <widget source="global.CurrentTime" render="Label" position="1280,24" size="204,48" font="Bold;38" foregroundColor="#FFFFFF" backgroundColor="#0B0C10" halign="right" transparent="1" zPosition="2">
+            <convert type="ClockToText">Default</convert>
+        </widget>
+        <eLabel text="M2 • MizOS" position="1280,76" size="204,28" font="Bold;20" foregroundColor="#D4AF6A" backgroundColor="#0B0C10" halign="right" transparent="1" zPosition="2" />
+
+        <widget name="epg_description" position="42,138" size="1436,418" font="Regular;28" foregroundColor="#F0F2F5" backgroundColor="#0B0C10" transparent="1" valign="top" zPosition="2" />
+
+        <eLabel position="42,598" size="10,36" backgroundColor="#D94A4A" zPosition="2" />
+        <widget name="key_red" position="62,598" size="300,36" font="Bold;22" foregroundColor="#FFFFFF" backgroundColor="#0B0C10" transparent="1" valign="center" noWrap="1" zPosition="2" />
+        <eLabel position="396,598" size="10,36" backgroundColor="#43B56C" zPosition="2" />
+        <widget name="key_green" position="416,598" size="300,36" font="Bold;22" foregroundColor="#FFFFFF" backgroundColor="#0B0C10" transparent="1" valign="center" noWrap="1" zPosition="2" />
+        <eLabel position="750,598" size="10,36" backgroundColor="#D4AF6A" zPosition="2" />
+        <widget name="key_yellow" position="770,598" size="300,36" font="Bold;22" foregroundColor="#FFFFFF" backgroundColor="#0B0C10" transparent="1" valign="center" noWrap="1" zPosition="2" />
+        <eLabel position="1104,598" size="10,36" backgroundColor="#4A8FE7" zPosition="2" />
+        <widget name="key_blue" position="1124,598" size="340,36" font="Bold;22" foregroundColor="#FFFFFF" backgroundColor="#0B0C10" transparent="1" valign="center" noWrap="1" zPosition="2" />
+    </screen>
+
+    <screen name="EventViewSimple" position="center,center" size="1520,660" flags="wfNoBorder" backgroundColor="transparent">
+        <eLabel position="0,0" size="1520,660" backgroundColor="#0B0C10" zPosition="-3" />
+        <eLabel position="0,0" size="1520,4" backgroundColor="#D4AF6A" zPosition="2" />
+        <eLabel position="0,656" size="1520,4" backgroundColor="#D4AF6A" zPosition="2" />
+        <eLabel position="0,0" size="3,660" backgroundColor="#3B404C" zPosition="2" />
+        <eLabel position="1517,0" size="3,660" backgroundColor="#3B404C" zPosition="2" />
+        <eLabel position="36,118" size="1448,2" backgroundColor="#3B404C" zPosition="1" />
+        <eLabel position="36,574" size="1448,2" backgroundColor="#3B404C" zPosition="1" />
+
+        <widget source="session.CurrentService" render="Picon" position="36,24" size="136,80" alphatest="blend" zPosition="2">
+            <convert type="ServiceName">Reference</convert>
+        </widget>
+        <widget name="channel" position="196,24" size="820,46" font="Bold;34" foregroundColor="#D4AF6A" backgroundColor="#0B0C10" transparent="1" noWrap="1" zPosition="2" />
+        <widget name="datetime" position="196,72" size="420,34" font="Regular;24" foregroundColor="#C8CDD6" backgroundColor="#0B0C10" transparent="1" noWrap="1" zPosition="2" />
+        <widget name="duration" position="630,72" size="220,34" font="Bold;24" foregroundColor="#7FD18B" backgroundColor="#0B0C10" transparent="1" noWrap="1" zPosition="2" />
+        <widget source="global.CurrentTime" render="Label" position="1280,24" size="204,48" font="Bold;38" foregroundColor="#FFFFFF" backgroundColor="#0B0C10" halign="right" transparent="1" zPosition="2">
+            <convert type="ClockToText">Default</convert>
+        </widget>
+        <eLabel text="M2 • MizOS" position="1280,76" size="204,28" font="Bold;20" foregroundColor="#D4AF6A" backgroundColor="#0B0C10" halign="right" transparent="1" zPosition="2" />
+
+        <widget name="epg_description" position="42,138" size="1436,418" font="Regular;28" foregroundColor="#F0F2F5" backgroundColor="#0B0C10" transparent="1" valign="top" zPosition="2" />
+
+        <eLabel position="42,598" size="10,36" backgroundColor="#D94A4A" zPosition="2" />
+        <widget name="key_red" position="62,598" size="300,36" font="Bold;22" foregroundColor="#FFFFFF" backgroundColor="#0B0C10" transparent="1" valign="center" noWrap="1" zPosition="2" />
+        <eLabel position="396,598" size="10,36" backgroundColor="#43B56C" zPosition="2" />
+        <widget name="key_green" position="416,598" size="300,36" font="Bold;22" foregroundColor="#FFFFFF" backgroundColor="#0B0C10" transparent="1" valign="center" noWrap="1" zPosition="2" />
+        <eLabel position="750,598" size="10,36" backgroundColor="#D4AF6A" zPosition="2" />
+        <widget name="key_yellow" position="770,598" size="300,36" font="Bold;22" foregroundColor="#FFFFFF" backgroundColor="#0B0C10" transparent="1" valign="center" noWrap="1" zPosition="2" />
+        <eLabel position="1104,598" size="10,36" backgroundColor="#4A8FE7" zPosition="2" />
+        <widget name="key_blue" position="1124,598" size="340,36" font="Bold;22" foregroundColor="#FFFFFF" backgroundColor="#0B0C10" transparent="1" valign="center" noWrap="1" zPosition="2" />
+    </screen>
 </skin>
